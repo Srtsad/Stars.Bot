@@ -8,7 +8,7 @@ from sqlalchemy import select
 
 from app.database.db import async_session
 from app.database.models import Task, TaskCompletion, User
-
+from app.utils import emoji
 router = Router()
 
 
@@ -42,11 +42,15 @@ def sub_kb(task: Task, completion_id: int):
         [InlineKeyboardButton(text="🔗 Подписаться", url=task.invite_link)],
         [
             InlineKeyboardButton(
-                text="✅ Я подписался",
+                text=" Я подписался",
+                style="success",
+                icon_custom_emoji_id="5319073291061730002",
                 callback_data=f"restore_reward:{completion_id}"
             ),
             InlineKeyboardButton(
-                text="❌ Отказаться",
+                text=" Отказаться",
+                style="danger",
+                icon_custom_emoji_id="5319260826513742496",
                 callback_data=f"cancel_reward:{completion_id}"
             ),
         ]
@@ -110,8 +114,8 @@ async def freeze_checker(bot: Bot):
 
                         await bot.send_message(
                             completion.user_id,
-                            f"✅ Награда прошла проверку!\n\n"
-                            f"⭐ В конвертации: +{completion.reward}\n\n"
+                            f"{emoji.s32} Награда прошла проверку!\n\n"
+                            f"{emoji.s33} В конвертации: +{completion.reward}\n\n"
                             "Теперь эти звёзды доступны в разделе конвертации."
                         )
 
@@ -125,7 +129,7 @@ async def freeze_checker(bot: Bot):
 
                         await bot.send_message(
                             completion.user_id,
-                            "❌ Награда отменена.\n\n"
+                            f"{emoji.s33} Награда отменена.\n\n"
                             "Вы не были подписаны на канал во время проверки."
                         )
 
@@ -144,7 +148,7 @@ async def freeze_checker(bot: Bot):
 
                         await bot.send_message(
                             completion.user_id,
-                            "✅ Подписка восстановлена.\n\n"
+                            f"{emoji.s32} Подписка восстановлена.\n\n"
                             "Замороженная награда сохранена."
                         )
 
@@ -160,7 +164,7 @@ async def freeze_checker(bot: Bot):
 
                     await bot.send_message(
                         completion.user_id,
-                        "⚠️ Вы отписались от канала.\n\n"
+                        f"{emoji.s33} Вы отписались от канала.\n\n"
                         "Чтобы сохранить награду, подпишитесь снова "
                         "в течение 24 часов.\n\n"
                         "Если нажать «Отказаться», награда будет отменена.",
@@ -183,7 +187,7 @@ async def freeze_checker(bot: Bot):
 
                         await bot.send_message(
                             completion.user_id,
-                            "❌ Награда отменена.\n\n"
+                            f"{emoji.s33} Награда отменена.\n\n"
                             "Вы не восстановили подписку за 24 часа."
                         )
 
@@ -205,7 +209,7 @@ async def restore_reward(callback: CallbackQuery, bot: Bot):
 
         if not completion or completion.user_id != user_id:
             return await callback.answer(
-                "❌ Награда не найдена.",
+                f"{emoji.s33} Награда не найдена.",
                 show_alert=True
             )
 
@@ -216,7 +220,7 @@ async def restore_reward(callback: CallbackQuery, bot: Bot):
 
         if not task:
             return await callback.answer(
-                "❌ Задание не найдено.",
+                f"{emoji.s33} Задание не найдено.",
                 show_alert=True
             )
 
@@ -224,7 +228,7 @@ async def restore_reward(callback: CallbackQuery, bot: Bot):
 
         if not subscribed:
             return await callback.answer(
-                "❌ Вы всё ещё не подписаны.",
+                f"{emoji.s33} Вы всё ещё не подписаны.",
                 show_alert=True
             )
 
@@ -236,7 +240,7 @@ async def restore_reward(callback: CallbackQuery, bot: Bot):
         await session.commit()
 
     await callback.message.answer(
-        "✅ Подписка подтверждена.\n\n"
+        f"{emoji.s32} Подписка подтверждена.\n\n"
         "Замороженная награда сохранена."
     )
 
@@ -256,7 +260,7 @@ async def cancel_reward(callback: CallbackQuery):
 
         if not completion or completion.user_id != user_id:
             return await callback.answer(
-                "❌ Награда не найдена.",
+                f"{emoji.s33} Награда не найдена.",
                 show_alert=True
             )
 
@@ -278,7 +282,7 @@ async def cancel_reward(callback: CallbackQuery):
         await session.commit()
 
     await callback.message.answer(
-        "❌ Замороженная награда отменена.\n\n"
+        f"{emoji.s33} Замороженная награда отменена.\n\n"
         "Теперь это задание снова может появиться в списке заданий."
     )
 

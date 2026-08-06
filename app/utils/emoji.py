@@ -22,3 +22,20 @@ s20 = '<tg-emoji emoji-id="5416081784641168838">⛓️‍💥</tg-emoji>'
 s21 = '<tg-emoji emoji-id="5359543311897998264">⛓️‍💥</tg-emoji>'
 s22 = '<tg-emoji emoji-id="5774022692642492953">⛓️‍💥</tg-emoji>'
 s23 = '<tg-emoji emoji-id="5884479287171485878">⛓️‍💥</tg-emoji>'
+
+s24 = '<tg-emoji emoji-id="5140901052438022104">⛓️‍💥</tg-emoji>'
+s25 = '<tg-emoji emoji-id="5141185748640205511">⛓️‍💥</tg-emoji>'
+s26 = '<tg-emoji emoji-id="4994896443824145756">⛓️‍💥</tg-emoji>'
+s27 = '<tg-emoji emoji-id="5138630908819015371">⛓️‍💥</tg-emoji>'
+s28 = '<tg-emoji emoji-id="5141033466279757951">⛓️‍💥</tg-emoji>'
+
+s29 = '<tg-emoji emoji-id="5800692549765042288">⛓️‍💥</tg-emoji>'
+s30 = '<tg-emoji emoji-id="5800887979366944343">⛓️‍💥</tg-emoji>'
+s31 = '<tg-emoji emoji-id="5318862055980177086">⛓️‍💥</tg-emoji>'
+s32 = '<tg-emoji emoji-id="5319185724715606087">⛓️‍💥</tg-emoji>'
+s33 = '<tg-emoji emoji-id="5319034842514499001">⛓️‍💥</tg-emoji>'
+
+s34 = '<tg-emoji emoji-id="5368454557288391017">⛓️‍💥</tg-emoji>'
+
+s35 = '<tg-emoji emoji-id="6032594876506312598">⛓️‍💥</tg-emoji>'
+s36 = '<tg-emoji emoji-id="5138880519433357759">⛓️‍💥</tg-emoji>'
